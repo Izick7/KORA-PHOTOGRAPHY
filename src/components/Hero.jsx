@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom"
+
 function Hero() {
   return (
     <section className="bg-kora-ivory">
@@ -22,13 +24,19 @@ function Hero() {
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row md:mt-10">
 
-            <button className="h-14 bg-kora-black px-8 font-sans text-[11px] font-medium leading-none tracking-[0.22em] text-kora-white uppercase transition-colors duration-300 hover:bg-kora-muted">
+            <Link
+              to="/contact"
+              className="inline-flex h-14 items-center justify-center bg-kora-black px-8 font-sans text-[11px] font-medium uppercase leading-none tracking-[0.22em] text-kora-white transition-colors duration-300 hover:bg-kora-muted"
+            >
               BOOK A SESSION
-            </button>
+            </Link>
 
-            <button className="h-14 border border-kora-black/30 bg-transparent px-8 font-sans text-[11px] font-medium leading-none tracking-[0.22em] text-kora-black uppercase transition-colors duration-300 hover:bg-kora-black hover:text-kora-white">
+            <Link
+              to="/work"
+              className="inline-flex h-14 items-center justify-center border border-kora-black/30 bg-transparent px-8 font-sans text-[11px] font-medium uppercase leading-none tracking-[0.22em] text-kora-black transition-colors duration-300 hover:bg-kora-black hover:text-kora-white"
+            >
               EXPLORE THE WORK
-            </button>
+            </Link>
 
           </div>
         </div>
@@ -36,7 +44,7 @@ function Hero() {
         {/* HERO IMAGE */}
         <div className="w-full md:w-[40%] lg:w-[36%]">
           <img
-            src="src/assets/images/heroImg.jpg"
+            src="/images/heroImg.jpg"
             alt="Portrait photography by Kora Studios"
             className="w-full object-cover"
           />

@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom"
+
 function Services() {
     return (
         <section className="bg-kora-ivory px-6 py-20 md:px-12 md:py-32">
@@ -17,9 +19,21 @@ function Services() {
                         </h2>
                     </div>
 
-                    <span className="hidden font-sans text-[10px] font-medium leading-none tracking-[0.18em] text-kora-muted uppercase md:block">
-                        01 — 03
-                    </span>
+                    <div className="hidden flex-col items-end gap-5 md:flex">
+                        <span className="font-sans text-[10px] font-medium leading-none tracking-[0.18em] text-kora-muted uppercase">
+                            01 — 03
+                        </span>
+
+                        <Link
+                            to="/services"
+                            className="group inline-flex items-center gap-3 font-sans text-[10px] font-medium leading-none tracking-[0.18em] text-kora-black uppercase"
+                        >
+                            All services
+                            <span className="transition-transform duration-300 group-hover:translate-x-1">
+                                →
+                            </span>
+                        </Link>
+                    </div>
 
                 </div>
 

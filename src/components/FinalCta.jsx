@@ -1,6 +1,8 @@
+import { Link } from "react-router-dom"
+
 function FinalCta() {
     return (
-        <section className="bg-kora-black px-6 py-24 text-kora-ivory md:px-12 md:py-40 overflow-hidden">
+        <section className="bg-kora-black px-6 py-24 text-kora-ivory md:px-12 md:py-40 overflow-hidden border-t border-kora-border/10">
 
             <div className="mx-auto max-w-[1680px]">
                 <div className="grid gap-12 md:grid-cols-12 md:gap-8 items-end">
@@ -10,7 +12,7 @@ function FinalCta() {
                             BOOK A SESSION
                         </span>
 
-                        <h2 className="mt-8 font-display text-6xl leading-[0.85] tracking-[-0.03em] text-kora-ivory sm:text-7xl md:text-8xl lg:text-[9rem] whitespace-nowrap">
+                        <h2 className="mt-8 font-display text-6xl leading-[0.85] tracking-[-0.03em] text-kora-ivory sm:text-7xl md:text-8xl lg:text-[9rem]">
                             Ready to be
                             <br />
                             seen?
@@ -26,14 +28,14 @@ function FinalCta() {
                         </p>
 
                         <div>
-                            <button className="group inline-flex items-center justify-between w-full max-w-[210px] border border-kora-border/40 px-5 py-3.5 font-sans text-[10px] font-medium tracking-[0.16em] text-kora-ivory uppercase transition-colors duration-300 hover:bg-kora-ivory hover:text-kora-black">
+                            <Link to="/contact" className="group inline-flex items-center justify-between w-full max-w-[210px] border border-kora-border/40 px-5 py-3.5 font-sans text-[10px] font-medium tracking-[0.16em] text-kora-ivory uppercase transition-colors duration-300 hover:bg-kora-ivory hover:text-kora-black">
 
                                 Book a session
 
                                 <span className="text-xs font-light text-kora-muted group-hover:text-kora-black transition-transform duration-300 group-hover:translate-x-1">
                                     →
                                 </span>
-                            </button>
+                            </Link>
                         </div>
                     </div>
                 </div>

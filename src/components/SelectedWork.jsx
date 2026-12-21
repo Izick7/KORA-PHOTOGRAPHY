@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom"
+
 function SelectedWork() {
     return (
         <section
@@ -62,7 +64,7 @@ function SelectedWork() {
                             <img
                                 src="/images/Tunde.jpg"
                                 alt="Portrait of Tunde by Kora Studios"
-                                className="w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] mt-[150px]"
+                                className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] md:mt-[150px]"
                             />
                         </div>
 
@@ -117,7 +119,7 @@ function SelectedWork() {
                             <img
                                 src="/images/Ife.jpg"
                                 alt="Portrait of Ife by Kora Studios"
-                                className="w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] mt-30"
+                                className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] md:mt-30"
                             />
                         </div>
 
@@ -165,6 +167,18 @@ function SelectedWork() {
                     </div>
 
                 </article>
+
+                <div className="mt-20 flex justify-center md:mt-28">
+                    <Link
+                        to="/work"
+                        className="group inline-flex h-14 items-center gap-4 border border-kora-black/30 px-8 font-sans text-[11px] font-medium uppercase tracking-[0.22em] text-kora-black transition-colors duration-300 hover:bg-kora-black hover:text-kora-white"
+                    >
+                        View the full portfolio
+                        <span className="transition-transform duration-300 group-hover:translate-x-1">
+                            →
+                        </span>
+                    </Link>
+                </div>
 
             </div>
 

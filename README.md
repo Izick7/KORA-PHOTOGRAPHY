@@ -1,16 +1,35 @@
-# React + Vite
+# Kora Studios
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portrait and personal-brand photography site for Kora Studios, Lagos.
 
-Currently, two official plugins are available:
+Built with React, React Router and Tailwind CSS v4, bundled by Vite.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Pages
 
-## React Compiler
+- `/` — home (hero, selected work, process, services, testimonials, CTA)
+- `/work` — full portfolio with category filtering
+- `/services` — session types, inclusions and FAQ
+- `/about` — studio story and values
+- `/contact` — session enquiry form (opens the visitor's email app)
+- `*` — not-found page
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Getting started
 
-## Expanding the ESLint configuration
+```bash
+npm install
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Scripts
+
+- `npm run dev` — start the Vite dev server
+- `npm run build` — production build to `dist/`
+- `npm run preview` — preview the production build
+- `npm run lint` — run ESLint
+
+## Content
+
+Site details, projects, services and FAQs live in `src/data/content.js`.
+Update the email address and Instagram URL there before going live.
+
+Images are served from `public/images/`.

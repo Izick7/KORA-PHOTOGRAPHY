@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { Link } from "react-router-dom"
+import { Link, NavLink } from "react-router-dom"
 
 const navItems = [
   { label: "WORK", path: "/work" },
@@ -12,14 +12,14 @@ function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
 
   return (
-    <header className="relative px-6 py-6 border-b border-kora-border bg-kora-ivory md:px-10">
+    <header className="relative border-b border-kora-border bg-kora-ivory px-6 py-6 md:px-10">
 
       <div className="flex items-center justify-between">
 
         <Link
           to="/"
           onClick={() => setIsOpen(false)}
-          className="text-[21px] leading-none tracking-[0.34em] font-medium text-kora-black font-sans"
+          className="font-sans text-[21px] font-medium leading-none tracking-[0.34em] text-kora-black"
         >
           KORA
         </Link>
@@ -27,21 +27,25 @@ function Navbar() {
         {/* Desktop navigation */}
         <div className="hidden md:flex md:items-center gap-10">
 
-          <nav className="flex gap-10">
+          <nav aria-label="Primary" className="flex gap-10">
             {navItems.map((item) => (
-              <Link
+              <NavLink
                 key={item.path}
                 to={item.path}
-                className="text-[12px] font-normal leading-none tracking-[0.14em] text-kora-black hover:underline"
+                className={({ isActive }) =>
+                  `text-[12px] font-normal leading-none tracking-[0.14em] text-kora-black underline-offset-8 transition-colors ${
+                    isActive ? "underline" : "hover:underline"
+                  }`
+                }
               >
                 {item.label}
-              </Link>
+              </NavLink>
             ))}
           </nav>
 
           <Link
             to="/contact"
-            className="bg-kora-black px-6 py-4 font-sans text-[11px] tracking-[0.18em] text-kora-white hover:bg-kora-sand"
+            className="bg-kora-black px-6 py-4 font-sans text-[11px] tracking-[0.18em] text-kora-white transition-colors duration-300 hover:bg-kora-sand hover:text-kora-black"
           >
             BOOK A SESSION
           </Link>
@@ -54,6 +58,7 @@ function Navbar() {
           className="block text-black focus:outline-none md:hidden"
           aria-label="Toggle navigation menu"
           aria-expanded={isOpen}
+          aria-controls="mobile-navigation"
         >
           {isOpen ? (
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -80,23 +85,32 @@ function Navbar() {
 
       {/* Mobile navigation */}
       {isOpen && (
-        <div className="absolute top-full left-0 z-50 w-full bg-[#f9f6f0] border-b border-[#e5e0d8] px-6 py-6 flex flex-col gap-4 shadow-md md:hidden">
+        <div
+          id="mobile-navigation"
+          className="absolute left-0 top-full z-50 flex w-full flex-col gap-4 border-b border-kora-border bg-kora-ivory px-6 py-6 shadow-md md:hidden"
+        >
 
-          {navItems.map((item) => (
-            <Link
-              key={item.path}
-              to={item.path}
-              onClick={() => setIsOpen(false)}
-              className="text-[15px] font-medium text-black hover:underline py-1"
-            >
-              {item.label}
-            </Link>
-          ))}
+          <nav aria-label="Mobile" className="flex flex-col gap-4">
+            {navItems.map((item) => (
+              <NavLink
+                key={item.path}
+                to={item.path}
+                onClick={() => setIsOpen(false)}
+                className={({ isActive }) =>
+                  `py-1 font-sans text-[15px] font-medium text-kora-black ${
+                    isActive ? "underline underline-offset-4" : "hover:underline"
+                  }`
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
 
           <Link
             to="/contact"
             onClick={() => setIsOpen(false)}
-            className="bg-[#111111] text-white py-3 text-center w-full"
+            className="w-full bg-kora-black py-3 text-center font-sans text-[11px] tracking-[0.18em] text-kora-white"
           >
             BOOK A SESSION
           </Link>

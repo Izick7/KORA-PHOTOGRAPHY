@@ -61,7 +61,7 @@ function MoreThanAphoto() {
 
                             <div className="flex-1">
 
-                                <h3 className="font-diplay text-[20px] font-normal leading-none tracking-[0.18em] text-kora-black">
+                                <h3 className="font-display text-[20px] font-normal leading-none tracking-[0.18em] text-kora-black">
                                     DIRECTION
                                 </h3>
 
