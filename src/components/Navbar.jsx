@@ -32,11 +32,7 @@ function Navbar() {
               <NavLink
                 key={item.path}
                 to={item.path}
-                className={({ isActive }) =>
-                  `text-[12px] font-normal leading-none tracking-[0.14em] text-kora-black underline-offset-8 transition-colors ${
-                    isActive ? "underline" : "hover:underline"
-                  }`
-                }
+                className="nav-underline text-[12px] font-normal leading-none tracking-[0.14em] text-kora-black transition-colors"
               >
                 {item.label}
               </NavLink>
@@ -96,11 +92,7 @@ function Navbar() {
                 key={item.path}
                 to={item.path}
                 onClick={() => setIsOpen(false)}
-                className={({ isActive }) =>
-                  `py-1 font-sans text-[15px] font-medium text-kora-black ${
-                    isActive ? "underline underline-offset-4" : "hover:underline"
-                  }`
-                }
+                className="nav-underline nav-underline-mobile py-1 font-sans text-[15px] font-medium text-kora-black"
               >
                 {item.label}
               </NavLink>
